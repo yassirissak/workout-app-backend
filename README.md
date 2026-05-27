@@ -68,30 +68,49 @@ http://localhost:5555
 | DELETE | `/exercises/<id>` | Deletes an exercise and its related workout exercises. |
 | POST | `/workouts/<workout_id>/exercises/<exercise_id>/workout_exercises` | Adds an exercise to a workout with reps, sets, or duration. |
 
-## Example Requests
+## Testing With Postman
+
+The API was tested using Postman. Set the request method and URL, choose the Body tab, select raw JSON, and send the sample data below.
 
 Create a workout:
 
-```bash
-curl -X POST http://localhost:5555/workouts \
-  -H "Content-Type: application/json" \
-  -d '{"date":"2026-05-27","duration_minutes":45,"notes":"Leg day"}'
+```text
+POST http://localhost:5555/workouts
+```
+
+```json
+{
+  "date": "2026-05-27",
+  "duration_minutes": 45,
+  "notes": "Leg day"
+}
 ```
 
 Create an exercise:
 
-```bash
-curl -X POST http://localhost:5555/exercises \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Squat","category":"strength","equipment_needed":true}'
+```text
+POST http://localhost:5555/exercises
+```
+
+```json
+{
+  "name": "Squat",
+  "category": "strength",
+  "equipment_needed": true
+}
 ```
 
 Add an exercise to a workout:
 
-```bash
-curl -X POST http://localhost:5555/workouts/1/exercises/1/workout_exercises \
-  -H "Content-Type: application/json" \
-  -d '{"reps":10,"sets":3}'
+```text
+POST http://localhost:5555/workouts/1/exercises/1/workout_exercises
+```
+
+```json
+{
+  "reps": 10,
+  "sets": 3
+}
 ```
 
 ## Validations
